@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-0126-mys-mpoa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mysmpoaindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-0126-mys-mpoa")
+  (:iri-base "https://itonami.cloud/ns/mys-mpoa-industry-rule-catalog#")
+
+  (class :mys-mpoa-industry-rule-catalog/MpoaAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:mys-mpoa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mys-mpoa-industry-rule-catalog/entityId)
+    (:required [:mys-mpoa-industry-rule-catalog/entityId :mys-mpoa-industry-rule-catalog/associationName :mys-mpoa-industry-rule-catalog/iso3166Code :mys-mpoa-industry-rule-catalog/isicCode :mys-mpoa-industry-rule-catalog/foundedYear :mys-mpoa-industry-rule-catalog/governorType :mys-mpoa-industry-rule-catalog/licenseType])
+    (:invariant "The governor must be of type association-compliance-governor and cannot be delegated to a non-industry entity.")
+    (:meaning "governor"))
+
+  (class :mys-mpoa-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:mys-mpoa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mys-mpoa-industry-rule-catalog/entityId)
+    (:required [:mys-mpoa-industry-rule-catalog/entityId :mys-mpoa-industry-rule-catalog/ruleCode :mys-mpoa-industry-rule-catalog/ruleTitle :mys-mpoa-industry-rule-catalog/ruleCategory :mys-mpoa-industry-rule-catalog/effectiveDate :mys-mpoa-industry-rule-catalog/revisionCount :mys-mpoa-industry-rule-catalog/isMandatory])
+    (:invariant "All compliance facts must be individually verified before federation; no unverified facts may be propagated across axis repositories.")
+    (:meaning "federation-coordinator"))
+
+  (class :mys-mpoa-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:mys-mpoa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mys-mpoa-industry-rule-catalog/entityId)
+    (:required [:mys-mpoa-industry-rule-catalog/entityId :mys-mpoa-industry-rule-catalog/factStatement :mys-mpoa-industry-rule-catalog/verificationMethod :mys-mpoa-industry-rule-catalog/verificationDate :mys-mpoa-industry-rule-catalog/confidenceScore :mys-mpoa-industry-rule-catalog/relatedRuleCode :mys-mpoa-industry-rule-catalog/isAuditLedgerEntry])
+    (:invariant "Audit ledger entries are immutable once appended; state hash chains must be unbroken and verifiable.")
+    (:meaning "audit-trail"))
+
+  (class :mys-mpoa-industry-rule-catalog/MunicipalityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mys-mpoa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mys-mpoa-industry-rule-catalog/entityId)
+    (:required [:mys-mpoa-industry-rule-catalog/entityId :mys-mpoa-industry-rule-catalog/municipalityName :mys-mpoa-industry-rule-catalog/iso3166Subdivision :mys-mpoa-industry-rule-catalog/populationEstimate :mys-mpoa-industry-rule-catalog/isCapitalCity :mys-mpoa-industry-rule-catalog/lastUpdated])
+    (:invariant "Each association repository must align with exactly one municipality, one country, and one association axis; partial alignment is invalid.")
+    (:meaning "cross-axis-linkage"))
+
+  (class :mys-mpoa-industry-rule-catalog/CountryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mys-mpoa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mys-mpoa-industry-rule-catalog/entityId)
+    (:required [:mys-mpoa-industry-rule-catalog/entityId :mys-mpoa-industry-rule-catalog/countryName :mys-mpoa-industry-rule-catalog/iso3166Alpha3 :mys-mpoa-industry-rule-catalog/iso3166Alpha2 :mys-mpoa-industry-rule-catalog/iso3166Numeric :mys-mpoa-industry-rule-catalog/regionName :mys-mpoa-industry-rule-catalog/isPalmOilProducer])
+    (:invariant "Every compliance fact must trace to a source authority document; no fact may exist without provenance linkage.")
+    (:meaning "provenance"))
+
+  (class :mys-mpoa-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mys-mpoa-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :mys-mpoa-industry-rule-catalog/entityId)
+    (:required [:mys-mpoa-industry-rule-catalog/entityId :mys-mpoa-industry-rule-catalog/entryTimestamp :mys-mpoa-industry-rule-catalog/actionType :mys-mpoa-industry-rule-catalog/actorId :mys-mpoa-industry-rule-catalog/targetEntityId :mys-mpoa-industry-rule-catalog/previousStateHash :mys-mpoa-industry-rule-catalog/newStateHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit trail entry recording changes or verifications in the compliance fact federation."))
+
+  (relation :mys-mpoa-industry-rule-catalog/mpoaHasIndustryRule
+    (:from :mys-mpoa-industry-rule-catalog/MpoaAssociation)
+    (:to :mys-mpoa-industry-rule-catalog/IndustryRule)
+    (:foreign-key :mys-mpoa-industry-rule-catalog/entityId))
+
+  (relation :mys-mpoa-industry-rule-catalog/industryRuleHasComplianceFact
+    (:from :mys-mpoa-industry-rule-catalog/IndustryRule)
+    (:to :mys-mpoa-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :mys-mpoa-industry-rule-catalog/entityId))
+
+  (relation :mys-mpoa-industry-rule-catalog/mpoaOperatesInMunicipality
+    (:from :mys-mpoa-industry-rule-catalog/MpoaAssociation)
+    (:to :mys-mpoa-industry-rule-catalog/MunicipalityRecord)
+    (:foreign-key :mys-mpoa-industry-rule-catalog/entityId))
+
+  (relation :mys-mpoa-industry-rule-catalog/mpoaRegisteredInCountry
+    (:from :mys-mpoa-industry-rule-catalog/MpoaAssociation)
+    (:to :mys-mpoa-industry-rule-catalog/CountryRecord)
+    (:foreign-key :mys-mpoa-industry-rule-catalog/entityId))
+
+  (relation :mys-mpoa-industry-rule-catalog/complianceFactRecordedInAuditLedger
+    (:from :mys-mpoa-industry-rule-catalog/ComplianceFact)
+    (:to :mys-mpoa-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :mys-mpoa-industry-rule-catalog/entityId))
+
+  (action :mys-mpoa-industry-rule-catalog/verify-compliance-fact
+    (:target :mys-mpoa-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Individually verify a compliance fact and record the verification timestamp and confidence score."))
+
+  (action :mys-mpoa-industry-rule-catalog/register-industry-rule
+    (:target :mys-mpoa-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new self-regulatory rule in the MPOA catalog with effective date and category."))
+
+  (action :mys-mpoa-industry-rule-catalog/append-audit-ledger-entry
+    (:target :mys-mpoa-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit trail entry recording a state change or verification event."))
+
+  (action :mys-mpoa-industry-rule-catalog/update-municipality-reference
+    (:target :mys-mpoa-industry-rule-catalog/MunicipalityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update municipality-level reference data including population estimates and status flags."))
+
+  (action :mys-mpoa-industry-rule-catalog/refresh-country-record
+    (:target :mys-mpoa-industry-rule-catalog/CountryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Refresh ISO 3166 country reference data for Malaysia alignment with MPOA scope."))
+
+)
