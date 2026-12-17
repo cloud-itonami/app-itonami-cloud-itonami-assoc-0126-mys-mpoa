@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-assoc-0126-mys-mpoa" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-01-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.mysmpoaindustryrulecatalog" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.assoc0126mysmpoa" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiAssoc0126MysMp" as const;
-export const ONTOLOGY_DISPLAY_NAME = "MPOA Industry Rule Catalog" as const;
-export const ONTOLOGY_SUMMARY = "Read-only reference ontology cataloging Malaysian Palm Oil Association (MPOA) self-regulatory rules, compliance facts, and industry governance artifacts aligned to ISIC 0126." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/mys-mpoa-industry-rule-catalog-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ASSOC-0126-MYS-MPOA Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ASSOC-0126-MYS-MPOA: cloud-itonami-assoc-0126-mys-mpoa" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "assoc0126MysMpoaToRepositoryAnchor",
+    "fromObject": "Assoc0126MysMpoaSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "assoc0126MysMpoaToCanonicalParent",
+    "fromObject": "Assoc0126MysMpoaSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/assoc-0126-mys-mpoa-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MpoaAssociation": "entityId",
-  "IndustryRule": "entityId",
-  "ComplianceFact": "entityId",
-  "MunicipalityRecord": "entityId",
-  "CountryRecord": "entityId",
-  "AuditLedgerEntry": "entityId"
+  "Assoc0126MysMpoaSchemeEntry": "schemeEntryId",
+  "Assoc0126MysMpoaConceptNode": "conceptNodeId",
+  "Assoc0126MysMpoaCrosswalkEdge": "crosswalkEdgeId",
+  "Assoc0126MysMpoaReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-compliance-fact": {
-    "objectType": "ComplianceFact",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Assoc0126MysMpoaSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "register-industry-rule": {
-    "objectType": "IndustryRule",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Assoc0126MysMpoaConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "append-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "update-municipality-reference": {
-    "objectType": "MunicipalityRecord",
-    "primaryKey": "entityId"
-  },
-  "refresh-country-record": {
-    "objectType": "CountryRecord",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Assoc0126MysMpoaCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

@@ -1,12 +1,14 @@
 {
-  "name": "@itonami/mys-mpoa-industry-rule-catalog-osdk",
+  "name": "@itonami/assoc-0126-mys-mpoa-osdk",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.18 <25"
   },
-  "description": "Palantir Foundry OSDK & Kotoba OaC package for cloud-itonami/app-itonami-cloud-itonami-assoc-0126-mys-mpoa (MPOA Industry Rule Catalog) under ADR-2608130100 and ADR-0093.",
+  "description": "Palantir Foundry OSDK & Kotoba OaC package for cloud-itonami/app-itonami-cloud-itonami-assoc-0126-mys-mpoa (ASSOC-0126-MYS-MPOA Canonical Taxonomy) under ADR-2608130100 and ADR-0093.",
+  "crossOntologyLinks": true,
+  "verificationState": "confirmed",
   "scripts": {
     "compile": "maker -i ontology.mts -o ontology.json",
     "build-sdk": "tsc --module NodeNext --moduleResolution NodeNext --target ES2022 --strict --skipLibCheck --declaration --outDir sdk/dist sdk/index.ts",

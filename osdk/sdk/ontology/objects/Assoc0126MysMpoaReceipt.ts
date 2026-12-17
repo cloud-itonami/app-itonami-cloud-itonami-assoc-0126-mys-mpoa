@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MpoaAssociation } from './MpoaAssociation.js';
+import type { Assoc0126MysMpoaSchemeEntry } from './Assoc0126MysMpoaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CountryRecord {
+export namespace Assoc0126MysMpoaReceipt {
   export type PropertyKeys =
-    | 'countryName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Alpha2'
-    | 'iso3166Alpha3'
-    | 'iso3166Numeric'
-    | 'isPalmOilProducer'
-    | 'regionName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly registeredAssociation: $SingleLinkAccessor<MpoaAssociation>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc0126MysMpoaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CountryName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly countryName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace CountryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace CountryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Alpha2'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3166Alpha2: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Alpha3'
+     *   display name: 'ReceiptId'
      */
-    readonly iso3166Alpha3: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Numeric'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly iso3166Numeric: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPalmOilProducer'
+     *   display name: 'RootCid'
      */
-    readonly isPalmOilProducer: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly regionName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace CountryRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CountryRecord, CountryRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc0126MysMpoaReceipt, Assoc0126MysMpoaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CountryRecord.Props = keyof CountryRecord.Props,
-  > = $Osdk.Instance<CountryRecord, OPTIONS, K>;
+    K extends keyof Assoc0126MysMpoaReceipt.Props = keyof Assoc0126MysMpoaReceipt.Props,
+  > = $Osdk.Instance<Assoc0126MysMpoaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CountryRecord.Props = keyof CountryRecord.Props,
+    K extends keyof Assoc0126MysMpoaReceipt.Props = keyof Assoc0126MysMpoaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CountryRecord extends $ObjectTypeDefinition {
+export interface Assoc0126MysMpoaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CountryRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc0126MysMpoaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CountryRecord.ObjectSet;
-    props: CountryRecord.Props;
-    linksType: CountryRecord.Links;
-    strictProps: CountryRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CountryRecord';
-    description: 'Country-level ISO 3166 reference data for Malaysia aligned with MPOA scope.';
-    displayName: 'Country Reference';
+    objectSet: Assoc0126MysMpoaReceipt.ObjectSet;
+    props: Assoc0126MysMpoaReceipt.Props;
+    linksType: Assoc0126MysMpoaReceipt.Links;
+    strictProps: Assoc0126MysMpoaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc0126MysMpoaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-0126-MYS-MPOA.';
+    displayName: 'ASSOC-0126-MYS-MPOA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface CountryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registeredAssociation: $ObjectMetadata.Link<MpoaAssociation, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc0126MysMpoaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CountryName'
+       *   display name: 'CanonicalTargetId'
        */
-      countryName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface CountryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface CountryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Alpha2'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3166Alpha2: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Alpha3'
+       *   display name: 'ReceiptId'
        */
-      iso3166Alpha3: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Numeric'
+       *   display name: 'RepositoryAnchorId'
        */
-      iso3166Numeric: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPalmOilProducer'
+       *   display name: 'RootCid'
        */
-      isPalmOilProducer: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionName'
+       *   display name: 'SchemeEntryId'
        */
-      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface CountryRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CountryRecord';
+    rid: 'ri.Assoc0126MysMpoaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CountryRecord = {
+export const Assoc0126MysMpoaReceipt = {
   type: 'object',
-  apiName: 'CountryRecord',
+  apiName: 'Assoc0126MysMpoaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CountryRecord',
+    rid: 'ri.Assoc0126MysMpoaReceipt',
   },
-} satisfies CountryRecord & { internalDoNotUseMetadata: { rid: string } } as CountryRecord;
+} satisfies Assoc0126MysMpoaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc0126MysMpoaReceipt;
